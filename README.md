@@ -2,7 +2,7 @@
 
 Este projeto implementa um pipeline ponta a ponta (*end-to-end*) de engenharia e análise de dados de e-commerce. O fluxo engloba desde a ingestão automatizada de dados brutos de uma API externa até a modelagem relacional, limpeza de estruturas semiestruturadas em SQL (via DuckDB) e geração de indicadores de negócios (KPIs) com storytelling visual.
 
-## 🛠️ Tecnologias e Ferramentas
+## Tecnologias e Ferramentas
 * **Linguagem Principal:** Python 3.14+
 * **Banco de Dados:** DuckDB
 * **Manipulação e Visualização dos Dados:** Pandas, Matplotlib e Seaborn
