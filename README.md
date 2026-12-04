@@ -1,4 +1,4 @@
-# 📈 E-commerce Analytics & SQL Architecture
+# E-commerce Analytics & SQL Architecture
 
 Este projeto implementa um pipeline ponta a ponta (*end-to-end*) de engenharia e análise de dados de e-commerce. O fluxo engloba desde a ingestão automatizada de dados brutos de uma API externa até a modelagem relacional, limpeza de estruturas semiestruturadas em SQL (via DuckDB) e geração de indicadores de negócios (KPIs) com storytelling visual.
 
@@ -7,7 +7,7 @@ Este projeto implementa um pipeline ponta a ponta (*end-to-end*) de engenharia e
 * **Banco de Dados:** DuckDB
 * **Manipulação e Visualização dos Dados:** Pandas, Matplotlib e Seaborn
 
-## 🏗️ Arquitetura do Pipeline de Dados
+## Arquitetura do Pipeline de Dados
 
 O projeto adota uma variação simplificada da Arquitetura Medalhão localmente:
 
@@ -18,7 +18,7 @@ O projeto adota uma variação simplificada da Arquitetura Medalhão localmente:
 ```txt
 [API Externa] ──(requests)──> [data/*_raw.csv] ──(DuckDB/SQL)──> [data/*_clean.csv] ──> [Visualizações]
 ```
-## ⚙️ Engenharia de Dados
+## Engenharia de Dados
 Durante o processamento dos dados brutos da API, identificou-se um problema crítico de governança e formatação nas colunas contendo dicionários e listas.
 
 O problema foi solucionado de forma performática diretamente na camada de computação do banco de dados, utilizando funções de tratamento de string combinadas com extratores JSONPath nativos do DuckDB:
@@ -30,7 +30,7 @@ CAST(json_extract(REPLACE(rating, '''', '"'), '$.rate') AS DECIMAL(3,1))
 
 Para a tabela fato de vendas, aplicou-se a função de tabela UNNEST para "explodir" as listas aninhadas de produtos adquiridos, transformando registros agrupados em linhas relacionais atômicas.
 
-## 🚀 Storytelling
+## Storytelling
 
 * **Concentração de Faturamento:** A categoria Men's Clothing lidera massivamente a receita do e-commerce, indicando a necessidade de priorização de capital de giro para este inventário. Em contrapartida, Women's Clothing performa abaixo do esperado, exigindo revisão urgente de catálogo ou marketing.
 
@@ -40,7 +40,7 @@ Para a tabela fato de vendas, aplicou-se a função de tabela UNNEST para "explo
 
 * **Dispersão Territorial Global:** A distribuição geográfica revela que o e-commerce atende uma base de clientes altamente fragmentada entre o Hemisfério Norte (EUA) e Hemisfério Sul. Operar centralizado destrói a margem com frete internacional; exige-se parcerias com operadoras logísticas de entrega capilar e uso de precificação dinâmica por geolocalização.
 
-## 💾 Como Executar o Projeto
+## Como Executar o Projeto
 1 - Certifique-se de ter o [Python](https://www.python.org) instalado.
 
 2 - Ative o ambiente virtual, de acordo com o seu [sistema operacional](https://www.treinaweb.com.br/blog/criando-ambientes-virtuais-para-projetos-python-com-o-virtualenv):
